@@ -14,7 +14,7 @@ const content = {
     hero: {
       eyebrow: "Savunma ve Havacılık Seviyesinde Hassas Parça Üretimi",
       title: "Kontrollü üretim, ölçülebilir kalite",
-      tagline: "Tolerans, yüzey kalitesi ve teslim disiplini gerektiren parça ihtiyaçlarınız için",
+      tagline: "Tolerans, yüzey kalitesi ve teslim disiplini gerektiren parça ihtiyaçlarınız için,",
       paragraphs: [
         "ZHERON; savunma, havacılık ve ileri teknoloji endüstrilerine yönelik hassas mekanik parça üretiminde, ölçüsel doğruluğu, üstün yüzey kalitesini ve üretim disiplinini esas alır.",
         "Üretimde hacim iddialarından çok; yüzey kalitesi, ölçüsel tutarlılık, proses disiplini ve teslim güvenilirliğine odaklanırız.",
