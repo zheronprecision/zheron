@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>ZHERON ERP | Paraşüt</title>
+<style>
+body {
+  background: #101010;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.panel {
+  width: 420px;
+  max-width: 85%;
+  padding: 35px;
+  background: #1c1c1c;
+  border: 1px solid #a67c52;
+  border-radius: 12px;
+  text-align: center;
+}
+h1 {
+  color: #b68b60;
+  letter-spacing: 5px;
+}
+button {
+  background: #b68b60;
+  color: #101010;
+  border: 0;
+  padding: 15px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>ZHERON</h1>
+<p>PRECISION FOR PERFECTION</p>
+<hr>
+<h2>Paraşüt Entegrasyonu</h2>
+<p id="status">Yetkilendirme kontrol ediliyor...</p>
+<button id="copy" hidden>Dönüş adresini kopyala</button>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+const status = document.getElementById("status");
+const button = document.getElementById("copy");
+
+if (location.hostname !== "app.zheron.com.tr") {
+  status.textContent = "Geçersiz alan adı.";
+} else if (params.has("error")) {
+  status.textContent = "Yetkilendirme başarısız.";
+} else if (params.has("code") && params.has("state")) {
+  status.textContent =
+    "Yetkilendirme kodu alındı. Dönüş adresini kopyalayıp ZHERON ERP'ye yapıştırın.";
+  button.hidden = false;
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      button.textContent = "Kopyalandı";
+    } catch {
+      status.textContent = "Adres çubuğundaki adresi manuel kopyalayın.";
+    }
+  };
+} else {
+  status.textContent =
+    "Bağlantı sayfası hazır. ERP üzerinden yetkilendirme başlatın.";
+}
+</script>
+</body>
+</html>
