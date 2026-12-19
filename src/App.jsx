@@ -21,34 +21,34 @@ const images = {
 const content = {
   tr: {
     process: {
-      eyebrow: "Proses",
-      title: "Üretim Akışı",
+      eyebrow: "Süreç",
+      title: "Üretim akışı",
       items: [
         {
-          title: "Teknik İnceleme",
-          text: "Teknik resmi inceler, toleransları ve üretilebilirliği değerlendiririz",
+          title: "Teknik inceleme",
+          text: "Teknik resmi inceler, toleransların tutturulup tutturulamayacağına ve parçanın üretilebilirliğine bakarız.",
         },
         {
-          title: "Proses Planlama",
-          text: "Parçayı nasıl bağlayacağımızı ve hangi sırayla işleyeceğimizi belirleriz",
+          title: "İşleme planı",
+          text: "Parçayı nasıl bağlayacağımızı ve hangi sırayla işleyeceğimizi planlarız.",
         },
         {
-          title: "Kontrollü İşleme",
-          text: "İşleme sırasında kritik ölçüleri takip ederiz",
+          title: "İşleme",
+          text: "İşleme sırasında kritik ölçüleri takip ederiz.",
         },
         {
-          title: "Ölçüm ve Doğrulama",
-          text: "Ölçüm sonuçlarını teknik resimle karşılaştırır ve kaydederiz",
+          title: "Ölçüm ve kayıt",
+          text: "Ölçüm sonuçlarını teknik resimle karşılaştırır, kayıt altına alırız.",
         },
         {
-          title: "Teslimat Koordinasyonu",
-          text: "Parçaları taşıma sırasında koruyacak şekilde paketler, sevkiyatı teslim tarihine göre planlarız",
+          title: "Paketleme ve sevkiyat",
+          text: "Parçaları nakliye sırasında zarar görmeyecek şekilde paketler, sevkiyatı teslim tarihine göre planlarız.",
         },
       ],
     },
     materials: {
       eyebrow: "Malzemeler",
-      title: "Malzeme Aralığı",
+      title: "Malzemeler",
       items: [
         "Alüminyum Alaşımları",
         "Paslanmaz Çelikler",
@@ -75,24 +75,24 @@ const content = {
     },
     contact: {
       eyebrow: "İletişim",
-      title: "Teknik İletişim",
-      text: "Teknik resimlerinizi ve üretim ihtiyaçlarınızı incelememiz için bizimle paylaşabilirsiniz",
+      title: "İletişim",
+      text: "Teknik resminizi ve ihtiyacınızı bize gönderin, inceleyip size dönelim.",
       name: "Ad Soyad",
       company: "Firma",
       email: "E-posta",
       phone: "Telefon",
       material: "Malzeme / Alaşım",
       quantity: "Adet",
-      deadline: "İstenen termin",
+      deadline: "Teslim tarihi",
       drawing: "Teknik resim / STEP / PDF",
-      message: "Parça, tolerans veya özel gereksinimler",
-      submit: "Teklif talebini gönder",
+      message: "Parça, tolerans veya özel istekleriniz",
+      submit: "Teklif iste",
       fileNote: "Tek dosya, en fazla 4 MB · PDF, STEP, STP, STL, IGES, IGS, DXF, DWG veya ZIP",
     },
     certifications: {
       eyebrow: "Sertifikasyon",
-      title: "Belgelenmiş yönetim sistemleri",
-      text: "ZHERON; kalite, çevre, iş sağlığı ve güvenliği ile müşteri memnuniyeti yönetim sistemlerini uluslararası ISO standartları doğrultusunda belgelendirmiştir",
+      title: "Belgelerimiz",
+      text: "ZHERON; kalite, çevre, iş sağlığı ve güvenliği ile müşteri memnuniyeti alanlarında ISO belgelerine sahiptir.",
       certificates: [
         { code: "ISO 9001", name: "Kalite Yönetim Sistemi", image: images["iso-9001.jpg"] },
         { code: "ISO 14001", name: "Çevre Yönetim Sistemi", image: images["iso-14001.jpg"] },
@@ -102,39 +102,39 @@ const content = {
     },
     footer: {
       line: "",
-      rights: "© 2026 ZHERON. Tüm hakları saklıdır",
+      rights: "© 2026 ZHERON. Tüm hakları saklıdır.",
     },
   },
   en: {
     process: {
       eyebrow: "Process",
-      title: "Manufacturing Workflow",
+      title: "Manufacturing workflow",
       items: [
         {
-          title: "Technical Review",
-          text: "We review the drawing, assess tolerances and evaluate manufacturability",
+          title: "Technical review",
+          text: "We review the drawing and check that the tolerances can be held and the part can be made.",
         },
         {
-          title: "Process Planning",
-          text: "We select the workholding method and plan the machining sequence",
+          title: "Machining plan",
+          text: "We decide how to hold the part and in what order to machine it.",
         },
         {
-          title: "Controlled Machining",
-          text: "We monitor critical dimensions during machining",
+          title: "Machining",
+          text: "We track critical dimensions throughout machining.",
         },
         {
-          title: "Inspection & Verification",
-          text: "We check measurements against the drawing and record the results",
+          title: "Inspection and records",
+          text: "We compare measurements with the drawing and keep the records.",
         },
         {
-          title: "Delivery Coordination",
-          text: "We pack parts for protection in transit and schedule dispatch to meet the delivery date",
+          title: "Packing and shipping",
+          text: "We pack parts so they arrive undamaged and plan shipping around your delivery date.",
         },
       ],
     },
     materials: {
       eyebrow: "Materials",
-      title: "Material Range",
+      title: "Materials",
       items: [
         "Aluminum Alloys",
         "Stainless Steel",
@@ -162,24 +162,24 @@ const content = {
     },
     contact: {
       eyebrow: "Contact",
-      title: "Technical Contact",
-      text: "Share your technical drawings or production requirements for evaluation",
+      title: "Contact",
+      text: "Send us your drawing and requirements, and we will review them and get back to you.",
       name: "Name",
       company: "Company",
       email: "Email",
       phone: "Phone",
       material: "Material / Alloy",
       quantity: "Quantity",
-      deadline: "Requested lead time",
+      deadline: "Delivery date",
       drawing: "Drawing / STEP / PDF",
-      message: "Part, tolerance or special requirements",
-      submit: "Send quote request",
+      message: "Part, tolerances or special requests",
+      submit: "Request a quote",
       fileNote: "One file, up to 4 MB · PDF, STEP, STP, STL, IGES, IGS, DXF, DWG or ZIP",
     },
     certifications: {
       eyebrow: "Certification",
-      title: "Certified management systems",
-      text: "ZHERON has certified its management systems for quality, environment, occupational health and safety, and customer satisfaction in accordance with international ISO standards",
+      title: "Our certificates",
+      text: "ZHERON holds ISO certificates for quality, environment, occupational health and safety, and customer satisfaction.",
       certificates: [
         { code: "ISO 9001", name: "Quality Management System", image: images["iso-9001.jpg"] },
         { code: "ISO 14001", name: "Environmental Management System", image: images["iso-14001.jpg"] },
@@ -222,14 +222,14 @@ export default function App(){
           <div className="copy">
             <h1 lang="en">PRECISION FOR PERFECTION</h1>
             <p>{tx("Savunma ve Havacılık Sanayii için Hassas Üretim","Precision Manufacturing for Defence and Aerospace")}</p>
-            <p className="principle">{tx("Biz üretim hacminden önce hassasiyeti, zamanında teslimatı ve güvenilirliği önceliklendiririz","We prioritize precision, on-time delivery and reliability over production volume")}</p>
+            <p className="principle">{tx("Önceliğimiz adet değil; hassasiyet, zamanında teslimat ve güvenilirlik.","Our priority is not volume. It is precision, on-time delivery and reliability.")}</p>
           </div>
         </div>
       </section>
       <section id="skills" className="frame pad duo">
         <div><div className="kicker">{links[0][1]}</div>
         <h2>{tx("Teknik resimden son kontrole","From drawing to final inspection")}</h2>
-        <p>{tx("Parçanın geometrisine ve toleranslarına göre işleme sırasını, bağlama yöntemini ve ölçüm noktalarını belirleriz","We plan the machining sequence, workholding and inspection points around each part’s geometry and tolerances")}</p>
+        <p>{tx("İşleme sırasını, bağlama yöntemini ve ölçüm noktalarını her parçanın geometrisine ve toleransına göre belirleriz.","For every part, we set the machining sequence, workholding and inspection points based on its geometry and tolerances.")}</p>
         <div className="folds">
           <details id="process"><summary>{tx("Üretim süreci","Production process")}</summary><ol>{t.process.items.map(item=><li key={item.title}><b>{item.title}</b> — {item.text}</li>)}</ol></details>
         </div></div>
@@ -241,50 +241,50 @@ export default function App(){
             <img className="cutPhoto" src={images.turning} loading="lazy" alt={tx("Tornada işlenen metal parçanın yakın planı","Close-up of a metal workpiece being turned")}/>
             <div id="capabilities">
               <div className="kicker">{links[1][1]}</div>
-              <h2 id="plantTitle">{tx("Üretim altyapısı","Manufacturing capabilities")}</h2>
+              <h2 id="plantTitle">{tx("Makine parkı","Machine park")}</h2>
               <div className="cutLine">
                 <h3>{tx("CNC tornalama","CNC turning")}</h3>
-                <p>{tx("Y ekseni, canlı takım ve karşı iş miliyle parçanın iki yüzünü aynı çevrimde işleriz","We use the Y axis, live tooling and a sub-spindle to machine both ends in one cycle")}</p>
+                <p>{tx("Y ekseni, canlı takım ve karşı iş mili sayesinde parçanın iki ucunu tek çevrimde işleriz.","With a Y axis, live tooling and a sub-spindle, we machine both ends of a part in one cycle.")}</p>
               </div>
               <div className="cutLine">
                 <h3>{tx("4 eksen CNC frezeleme","4-axis CNC milling")}</h3>
-                <p>{tx("Döner eksenle parçayı yeniden bağlamadan farklı açılarda delik, kanal ve cep açarız","A rotary axis lets us machine holes, slots and pockets at different angles without reclamping the part")}</p>
+                <p>{tx("Döner eksen sayesinde parçayı yeniden bağlamadan farklı açılarda delik, kanal ve cep işleriz.","The rotary axis lets us cut holes, slots and pockets at different angles without reclamping the part.")}</p>
               </div>
               <div className="cutLine">
-                <h3>{tx("Karmaşık geometriler","Complex geometries")}</h3>
-                <p>{tx("Eş merkezli çapları, eksen dışı delikleri ve düz yüzeyleri tornalama ve frezelemeyi bir arada kullanarak işleriz","We combine turning and milling to produce concentric diameters, off-axis holes and flats on a single part")}</p>
+                <h3>{tx("Karmaşık parçalar","Complex parts")}</h3>
+                <p>{tx("Eş merkezli çapları, eksen dışı delikleri ve düz yüzeyleri tornalama ve frezelemeyi birlikte kullanarak tek parça üzerinde işleriz.","Turning and milling together let us produce concentric diameters, off-axis holes and flats on a single part.")}</p>
               </div>
               <div className="cutLine" id="materials">
-                <h3>{tx("İşlediğimiz malzemeler","Materials")}</h3>
+                <h3>{tx("Çalıştığımız malzemeler","Materials")}</h3>
                 <p>{t.materials.items.join(" · ")}</p>
               </div>
             </div>
           </div>
           <details className="specs">
-            <summary>{tx("Teknik altyapı","Equipment specifications")}</summary>
+            <summary>{tx("Makine listesi","Machine list")}</summary>
             <table aria-label={tx("Makine modelleri ve ölçüler","Equipment and dimensions")}>
               <thead><tr><th scope="col">{tx("Marka ve model","Make and model")}</th><th scope="col">{tx("Makine tipi","Machine type")}</th><th scope="col">{tx("Ölçüler (mm)","Dimensions (mm)")}</th></tr></thead>
               <tbody>{fleet.map(m=><tr key={m.name}><th scope="row">{m.name}</th><td>{m.type}</td><td>{m.profile==="mill"?"":"Ø"}{dimensions[m.name].join(" × ")}</td></tr>)}</tbody>
             </table>
-            <p>{tx("Freze için X × Y × Z eksen hareketleri, tornalar için çap × boy verilir. Bu değerler model bazındadır. İşlenebilir parça ölçüleri donanıma, bağlama yöntemine ve parça geometrisine göre değişir","Dimensions indicate X × Y × Z travel for milling and diameter × length for turning. These are model specifications. Actual workpiece limits depend on configuration, workholding and part geometry")}</p>
+            <p>{tx("Frezede X × Y × Z eksen stroklarını, tornalarda çap × boy değerlerini veriyoruz. Bunlar makine modelinin değerleridir. İşleyebileceğimiz gerçek parça ölçüsü; bağlama yöntemine ve parçanın geometrisine göre değişir.","Dimensions indicate X × Y × Z travel for milling and diameter × length for turning. These are model specifications. Actual workpiece limits depend on configuration, workholding and part geometry")}</p>
           </details>
         </div>
       </section>
       <section className="frame pad duo" id="certifications">
-        <div><div className="kicker">{links[2][1]}</div><h2>{tx("Yönetim sistemi belgeleri","Management system certificates")}</h2><p>{tx("Belgeyi incelemek için ilgili ISO standardını seçin","Select a standard to view the certificate")}</p></div>
+        <div><div className="kicker">{links[2][1]}</div><h2>{tx("ISO belgeleri","ISO certificates")}</h2><p>{tx("Belgeyi görmek için ilgili standarda tıklayın.","Click a standard to see its certificate.")}</p></div>
         <div>{t.certifications.certificates.map((cert,i)=><button key={cert.code} className="iso" onClick={()=>view(i)}><b>{cert.code}</b><span>{cert.name}</span><Arrow up/></button>)}</div>
       </section>
       {certificate!==null&&<dialog aria-label={t.certifications.certificates[certificate].code} ref={el=>{if(el&&!el.open)el.showModal()}} onClose={()=>view(null)} onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}}><form method="dialog"><button>{tx("Kapat","Close")} ×</button></form><img src={t.certifications.certificates[certificate].image} alt={t.certifications.certificates[certificate].code}/></dialog>}
       <section id="references" className="frame pair">
-        <h2>{tx("Referanslarımız","Selected clients")}</h2>
+        <h2>{tx("Çalıştığımız firmalar","Companies we work with")}</h2>
         <div className="marks"><a href="https://www.udea.com.tr/" target="_blank" rel="noreferrer"><img src={marks.udea} alt="UDEA Elektronik"/></a><a href="https://betaenerji.com/" target="_blank" rel="noreferrer"><img src={marks.beta} alt="Beta Enerji"/></a></div>
       </section>
       <section id="membership" className="frame pair">
         <h2>{tx("Kurumsal üyelik","Membership")}</h2>
-        <a className="ossa" href="https://www.ostimsavunma.org/kurumsal/hakkimizda" target="_blank" rel="noreferrer"><img src={marks.ossa} alt="OSSA"/><span>{tx("ZHERON, OSTİM Savunma ve Havacılık Kümelenmesi (OSSA) üyesidir","ZHERON is a member of the OSTIM Defence and Aviation Cluster (OSSA)")}</span><Arrow up/></a>
+        <a className="ossa" href="https://www.ostimsavunma.org/kurumsal/hakkimizda" target="_blank" rel="noreferrer"><img src={marks.ossa} alt="OSSA"/><span>{tx("ZHERON, OSTİM Savunma ve Havacılık Kümelenmesi (OSSA) üyesidir.","ZHERON is a member of the OSTIM Defence and Aviation Cluster (OSSA)")}</span><Arrow up/></a>
       </section>
       <section id="contact"><div className="frame pad duo">
-        <div><div className="kicker">{links[4][1]}</div><h2>{tx("Teklif talebi","Request a quote")}</h2>
+        <div><div className="kicker">{links[4][1]}</div><h2>{tx("Teklif isteyin","Get a quote")}</h2>
         <address><a href="mailto:info@zheron.com.tr">info@zheron.com.tr</a><a href="tel:+903125440800">+90 (312) 544 08 00</a>OSTİM OSB, 1200. Cadde No. 28<br/>Ankara, Türkiye</address></div>
         <form className="zrcontactBox" onChange={()=>{if(status!=="busy") setStatus("")}} onSubmit={async e=>{
           e.preventDefault();
@@ -331,14 +331,14 @@ export default function App(){
           </fieldset>
           <div role="status" className="mailStatus" data-success={status==="done"||status==="attached"}>
             {({
-              attached:tx("Talebiniz dosya ekiyle birlikte gönderildi","Your request was sent with the attachment"),
-              done:tx("Talebiniz gönderildi","Your request was sent"),
-              size:tx("Dosya 4 MB sınırını aşıyor. Daha küçük bir dosya seçin","The file exceeds 4 MB. Select a smaller file"),
-              file:tx("Dosya boş veya biçimi desteklenmiyor","The file is empty or unsupported"),
-              limit:tx("Çok sayıda deneme yapıldı. Lütfen 10 dakika sonra tekrar deneyin","Please try again in 10 minutes"),
-              invalid:tx("Lütfen girişlerinizi ve e-posta adresinizi kontrol edin","Please check your contact details and email address"),
+              attached:tx("Talebiniz dosyanızla birlikte bize ulaştı.","Your request and file reached us."),
+              done:tx("Talebiniz bize ulaştı.","Your request reached us."),
+              size:tx("Dosya 4 MB sınırını aşıyor. Daha küçük bir dosya seçin.","The file exceeds 4 MB. Select a smaller file"),
+              file:tx("Dosya boş ya da biçimi desteklenmiyor.","The file is empty or unsupported"),
+              limit:tx("Çok fazla deneme yapıldı. 10 dakika sonra tekrar deneyin.","Please try again in 10 minutes"),
+              invalid:tx("Bilgilerinizi ve e-posta adresinizi bir kez daha kontrol edin.","Please check your contact details and email address"),
               preview:tx("Önizleme modunda e-posta gönderilmez","Email delivery is disabled in this preview"),
-              error:tx("Gönderim doğrulanamadı. Dosyanızı ekleyerek info@zheron.com.tr adresine yazabilirsiniz","Delivery could not be confirmed. Email info@zheron.com.tr with your file attached")
+              error:tx("Talebiniz iletilemedi. Dosyanızı ekleyip info@zheron.com.tr adresine e-posta atabilirsiniz.","We could not send your request. Please email info@zheron.com.tr with your file attached.")
             })[status]}
           </div>
             </form>
