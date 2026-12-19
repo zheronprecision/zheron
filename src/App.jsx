@@ -388,7 +388,7 @@ const styles = `html:has(.zr),body:has(.zr),body:has(.zr) #root{margin:0;padding
 .zr .mailStatus[data-success=true]{color:#b0e3c6}
 .zr .zrsolidBtn:disabled{opacity:.65;cursor:wait}
 @media(max-width:380px){.zr header .bar{gap:10px}.zr header .language{gap:6px}}
-.zr .brandZ{width:clamp(228px,20vw,268px);flex:none}
+.zr .brandZ{width:clamp(250px,22vw,295px);flex:none}
 .zr nav{margin-left:auto;gap:clamp(18px,2.5vw,38px);color:#e3e2df}
 .zr .language{gap:10px;border-left:1px solid #494949;padding-left:24px;color:#a6a6a6;font-size:12px}
 .zr .language [aria-pressed=true],.zr .bar a:hover,.zr address a:hover{color:var(--metal)}
@@ -457,7 +457,7 @@ const styles = `html:has(.zr),body:has(.zr),body:has(.zr) #root{margin:0;padding
 .zr footer{border-top:1px solid #363738}
 .zr footer .brandZ{width:164px}
 @media(max-width:1000px){
-.zr .frame{width:90%}.zr .bar{gap:17px;height:82px}.zr .toggle{display:block}.zr .language{margin-left:auto;border:0;padding:0}.zr .brandZ{width:190px}
+.zr .frame{width:90%}.zr .bar{gap:17px;height:82px}.zr .toggle{display:block}.zr .language{margin-left:auto;border:0;padding:0}.zr .brandZ{width:209px}
 .zr nav{display:none}.zr nav.opened{display:grid;position:absolute;inset:100% 0 auto;background:#101112;padding:20px 5% 30px;gap:0}.zr nav a{padding:12px 0;border-top:1px solid #333}
 .zr .duo,.zr .pair{gap:5%}.zr .rowZ{font-size:13px}.zr .ossa{gap:16px}.zr .ossa img{width:88px}
 }
@@ -468,7 +468,7 @@ const styles = `html:has(.zr),body:has(.zr),body:has(.zr) #root{margin:0;padding
 .zr .stage{padding:48px 0 188px;align-items:flex-start}
 .zr h1{font-size:clamp(26px,7.35vw,33px)}.zr .pad{padding-block:46px}.zr .pair{padding-block:32px}
 .zr .lead p{font-size:14px}.zr .rowZ{flex-wrap:wrap;padding:15px 0} .zr .zrrfqRow{grid-template-columns:1fr;gap:0}.zr input,.zr textarea{font-size:16px}
-.zr .brandZ{width:clamp(144px,46vw,190px)}.zr footer .brandZ{display:none}.zr .iso{font-size:13px;grid-template-columns:73px 1fr auto}.zr .kicker{font-size:10px}.zr .plant h2{margin-bottom:24px}
+.zr .brandZ{width:clamp(150px,50vw,209px)}.zr footer .brandZ{display:none}.zr .iso{font-size:13px;grid-template-columns:73px 1fr auto}.zr .kicker{font-size:10px}.zr .plant h2{margin-bottom:24px}
 }
 .zr .lead h1{font-size:clamp(20px,1.95vw,28px);letter-spacing:.065em;line-height:1.25;color:#e2b78e;margin:0;font-weight:500}
 .zr .lead .copy p{color:#f1f0ec;max-width:none;font-size:clamp(15px,1.3vw,19px);line-height:1.5;margin:15px 0 0;letter-spacing:.005em}
