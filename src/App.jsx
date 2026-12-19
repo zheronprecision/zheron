@@ -113,8 +113,8 @@ const content = {
       deadline: "İstenen termin",
       drawing: "Teknik resim / STEP / PDF",
       message: "Parça, tolerans veya özel gereksinimler",
-      submit: "Teklif e-postası oluştur",
-      fileNote: "E-posta açıldığında seçtiğiniz dosyayı ayrıca ekleyin",
+      submit: "Teklif talebini gönder",
+      fileNote: "Tek dosya, en fazla 4 MB · PDF, STEP, STP, STL, IGES, IGS, DXF, DWG veya ZIP",
     },
     certifications: {
       eyebrow: "Sertifikasyon",
@@ -205,8 +205,8 @@ const content = {
       deadline: "Requested lead time",
       drawing: "Drawing / STEP / PDF",
       message: "Part, tolerance or special requirements",
-      submit: "Create RFQ Email",
-      fileNote: "Attach the selected file manually when your email app opens",
+      submit: "Send quote request",
+      fileNote: "One file, up to 4 MB · PDF, STEP, STP, STL, IGES, IGS, DXF, DWG or ZIP",
     },
     certifications: {
       eyebrow: "Certification",
@@ -234,6 +234,7 @@ export default function App(){
   const [lang,setLang]=useState("tr");
   const [selected,select]=useState(0);
   const [open,menu]=useState(false);
+  const [status,setStatus]=useState("");
   const [certificate,view]=useState(null);
   const tr=lang==="tr", t=content[lang], c=t.contact;
   const tx=(a,b)=>tr?a:b;
@@ -304,24 +305,28 @@ export default function App(){
       <section id="contact"><div className="frame pad duo">
         <div><div className="kicker">{links[4][1]}</div><h2>{tx("Teklif talebi","Request a quote")}</h2>
         <address><a href="mailto:info@zheron.com.tr">info@zheron.com.tr</a><a href="tel:+903125440800">+90 (312) 544 08 00</a>OSTİM OSB, 1200. Cadde No. 28<br/>Ankara, Türkiye</address></div>
-        <form className="zrcontactBox" onSubmit={(e) => {
-              e.preventDefault();
-              const fd = new FormData(e.currentTarget);
-              const subject = `RFQ - ${fd.get("company") || fd.get("name") || "Website"}`;
-              const body = [
-                `${c.name}: ${fd.get("name") || "-"}`,
-                `${c.company}: ${fd.get("company") || "-"}`,
-                `${c.email}: ${fd.get("email") || "-"}`,
-                `${c.phone}: ${fd.get("phone") || "-"}`,
-                `${c.material}: ${fd.get("material") || "-"}`,
-                `${c.quantity}: ${fd.get("quantity") || "-"}`,
-                `${c.deadline}: ${fd.get("deadline") || "-"}`,
-                "",
-                `${c.message}:`,
-                fd.get("message") || "-",
-              ].join("\n");
-              window.location.href = `mailto:info@zheron.com.tr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            }}>
+        <form className="zrcontactBox" onChange={()=>{if(status!=="busy") setStatus("")}} onSubmit={async e=>{
+          e.preventDefault();
+          if(status==="busy")return;
+          const form=e.currentTarget;
+          const fd=new FormData(form);
+          const file=fd.get("drawing");
+          if(file?.size>4000000)return setStatus("size");
+          if(file?.name&&(!file.size||!/[.](pdf|step|stp|stl|iges|igs|dxf|dwg|zip)$/i.test(file.name)))return setStatus("file");
+          if(!file?.name)fd.delete("drawing");
+          if(location.protocol==="file:"||["127.0.0.1","localhost"].includes(location.hostname))return setStatus("preview");
+          setStatus("busy");
+          try{
+            const response=await fetch("/api/teklif",{method:"POST",headers:{"X-Zheron":"rfq"},body:fd,redirect:"error"});
+            const result=await response.json().catch(()=>null);
+            if(response.ok && result?.ok===true && result.code==="accepted"){
+              form.reset();
+              setStatus(file?.name?"attached":"done");
+            }else setStatus(response.status===413?"size":response.status===429?"limit":result?.code==="file"?"file":result?.code==="invalid"?"invalid":"error");
+          }catch{setStatus("error")}
+        }}>
+          <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" aria-hidden="true"/>
+          <fieldset disabled={status==="busy"}>
               <div className="zrrfqRow">
                 <input name="name" aria-label={c.name} placeholder={c.name} required />
                 <input name="company" aria-label={c.company} placeholder={c.company} required />
@@ -337,11 +342,24 @@ export default function App(){
               <input name="deadline" aria-label={c.deadline} placeholder={c.deadline} />
               <label className="zrfileUpload">
                 <span>{c.drawing}</span>
-                <input name="drawing" type="file" accept=".pdf,.step,.stp,.stl,.iges,.igs,.dxf,.dwg,.zip" />
+                <input name="drawing" type="file" aria-describedby="fileHint" accept=".pdf,.step,.stp,.stl,.iges,.igs,.dxf,.dwg,.zip" />
               </label>
-              <div className="zrfileNote">{c.fileNote}</div>
-              <textarea name="message" rows="3" aria-label={c.message} placeholder={c.message}></textarea>
-              <button className="zrsolidBtn" type="submit">{c.submit}</button>
+              <div id="fileHint" className="zrfileNote">{c.fileNote}</div>
+              <textarea name="message" maxLength={5000} rows="3" aria-label={c.message} placeholder={c.message}></textarea>
+              <button className="zrsolidBtn" type="submit">{status==="busy"?tx("Gönderiliyor…","Sending…"):c.submit}</button>
+          </fieldset>
+          <div role="status" className="mailStatus" data-success={status==="done"||status==="attached"}>
+            {({
+              attached:tx("Talebiniz dosya ekiyle birlikte gönderildi","Your request was sent with the attachment"),
+              done:tx("Talebiniz gönderildi","Your request was sent"),
+              size:tx("Dosya 4 MB sınırını aşıyor. Daha küçük bir dosya seçin","The file exceeds 4 MB. Select a smaller file"),
+              file:tx("Dosya boş veya biçimi desteklenmiyor","The file is empty or unsupported"),
+              limit:tx("Çok sayıda deneme yapıldı. Lütfen 10 dakika sonra tekrar deneyin","Please try again in 10 minutes"),
+              invalid:tx("Lütfen girişlerinizi ve e-posta adresinizi kontrol edin","Please check your contact details and email address"),
+              preview:tx("Önizleme modunda e-posta gönderilmez","Email delivery is disabled in this preview"),
+              error:tx("Gönderim doğrulanamadı. Dosyanızı ekleyerek info@zheron.com.tr adresine yazabilirsiniz","Delivery could not be confirmed. Email info@zheron.com.tr with your file attached")
+            })[status]}
+          </div>
             </form>
       </div></section>
     </main>
@@ -361,8 +379,16 @@ const styles = `html:has(.zr),body:has(.zr),body:has(.zr) #root{margin:0;padding
 .zr header,.zr footer,.zr #contact{background:#101112;color:#fff}
 .zr header{position:relative;z-index:3;border-bottom:1px solid #ffffff20}
 .zr .bar,.zr nav,.zr .language,.zr .kicker,.zr .action,.zr .marks,.zr .ossa{display:flex;align-items:center}
-.zr .bar{height:80px;gap:34px;justify-content:space-between;font-size:13px}
-.zr .brandZ{width:159px;flex:none}
+.zr .bar{height:104px;gap:26px;justify-content:space-between;font-size:13px}
+.zr .brandZ img{width:100%;height:auto}
+.zr .zrcontactBox fieldset{min-width:0;border:0;padding:0;margin:0}
+.zr .zrcontactBox [hidden]{display:none}
+.zr .mailStatus{color:#ffd0ac;font-size:14px}
+.zr .mailStatus:not(:empty){padding-top:14px}
+.zr .mailStatus[data-success=true]{color:#b0e3c6}
+.zr .zrsolidBtn:disabled{opacity:.65;cursor:wait}
+@media(max-width:380px){.zr header .bar{gap:10px}.zr header .language{gap:6px}}
+.zr .brandZ{width:clamp(228px,20vw,268px);flex:none}
 .zr nav{margin-left:auto;gap:clamp(18px,2.5vw,38px);color:#e3e2df}
 .zr .language{gap:10px;border-left:1px solid #494949;padding-left:24px;color:#a6a6a6;font-size:12px}
 .zr .language [aria-pressed=true],.zr .bar a:hover,.zr address a:hover{color:var(--metal)}
@@ -429,9 +455,9 @@ const styles = `html:has(.zr),body:has(.zr),body:has(.zr) #root{margin:0;padding
  .zr .zrfileUpload{display:block;font-size:13px;margin-top:16px}
 .zr input::file-selector-button{background:#303135;color:white;border:none;padding:7px;cursor:pointer;margin-right:12px}
 .zr footer{border-top:1px solid #363738}
-.zr footer .brandZ{width:126px}
-@media(max-width:900px){
-.zr .frame{width:90%}.zr .bar{gap:17px;height:68px}.zr .toggle{display:block}.zr .language{margin-left:auto;border:0;padding:0}.zr .brandZ{width:135px}
+.zr footer .brandZ{width:164px}
+@media(max-width:1000px){
+.zr .frame{width:90%}.zr .bar{gap:17px;height:82px}.zr .toggle{display:block}.zr .language{margin-left:auto;border:0;padding:0}.zr .brandZ{width:190px}
 .zr nav{display:none}.zr nav.opened{display:grid;position:absolute;inset:100% 0 auto;background:#101112;padding:20px 5% 30px;gap:0}.zr nav a{padding:12px 0;border-top:1px solid #333}
 .zr .duo,.zr .pair{gap:5%}.zr .rowZ{font-size:13px}.zr .ossa{gap:16px}.zr .ossa img{width:88px}
 }
@@ -442,15 +468,15 @@ const styles = `html:has(.zr),body:has(.zr),body:has(.zr) #root{margin:0;padding
 .zr .stage{padding:48px 0 188px;align-items:flex-start}
 .zr h1{font-size:clamp(26px,7.35vw,33px)}.zr .pad{padding-block:46px}.zr .pair{padding-block:32px}
 .zr .lead p{font-size:14px}.zr .rowZ{flex-wrap:wrap;padding:15px 0} .zr .zrrfqRow{grid-template-columns:1fr;gap:0}.zr input,.zr textarea{font-size:16px}
-.zr .brandZ{width:118px}.zr footer .brandZ{display:none}.zr .iso{font-size:13px;grid-template-columns:73px 1fr auto}.zr .kicker{font-size:10px}.zr .plant h2{margin-bottom:24px}
+.zr .brandZ{width:clamp(144px,46vw,190px)}.zr footer .brandZ{display:none}.zr .iso{font-size:13px;grid-template-columns:73px 1fr auto}.zr .kicker{font-size:10px}.zr .plant h2{margin-bottom:24px}
 }
-.zr .lead h1{font-size:clamp(21px,2.35vw,35px);letter-spacing:.065em;line-height:1.25;color:#e2b78e;margin:0;font-weight:500}
+.zr .lead h1{font-size:clamp(20px,1.95vw,28px);letter-spacing:.065em;line-height:1.25;color:#e2b78e;margin:0;font-weight:500}
 .zr .lead .copy p{color:#f1f0ec;max-width:none;font-size:clamp(15px,1.3vw,19px);line-height:1.5;margin:15px 0 0;letter-spacing:.005em}
 .zr .lead .copy .principle{font-size:clamp(13px,1.05vw,15px);font-weight:300;line-height:1.65;color:#c9c9c7;max-width:46ch;text-wrap:balance;margin-top:16px}
 @media(max-width:740px){.zr .lead .macro{height:47%}.zr .lead:after{height:48%}}
 @media(max-width:740px){
 .zr .stage{padding:60px 0 210px;min-height:440px}
-.zr .lead h1{font-size:clamp(16px,5.2vw,24px);letter-spacing:.045em}
+.zr .lead h1{font-size:clamp(15px,4.65vw,21px);letter-spacing:.045em}
 .zr .lead .copy p{max-width:29ch;text-wrap:balance}
 }
 `;
